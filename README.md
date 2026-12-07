@@ -1,23 +1,25 @@
 # Hark
 
-A native macOS dictation app that runs entirely on your Mac. Free and open source.
-Hold a key, talk, let go, and clean text appears wherever your cursor is.
+Hark turns your voice into clean text in any app. Everything runs privately on your Mac.
 
-- **Speech to text:** [Parakeet Ultra](https://huggingface.co/FluidInference/parakeet-ultra-coreml) on the **Apple Neural Engine** (via [FluidAudio](https://github.com/FluidInference/FluidAudio)). [Phonon-2](https://huggingface.co/FermionResearch/Phonon-2-CoreML), Parakeet TDT v2/v3 and Parakeet 110M are selectable too, also on the Neural Engine.
-- **Cleanup:** fast deterministic rules plus a small local LLM on the **GPU** (Qwen3 0.6B 4-bit via MLX by default, or Apple's on-device Foundation Model on macOS 26), called only when the rules can't handle a transcript.
-- Nothing leaves the Mac after the one-time model download.
+- **Dictate anywhere:** Hold fn/🌐 (or another key), talk, and let go—or double-tap for hands-free. Your clipboard is restored afterwards.
+- **Automatic cleanup:** Removes "um", "uh", stutters, and self-corrections ("Tuesday, no wait, Wednesday" → "Wednesday"), fixes punctuation, and formats numbers, dates, and lists.
+- **25 languages:** English and 24 other European languages with automatic language detection (Parakeet Ultra), plus faster English-only models.
+- **Edit by voice:** Select text, hold Shift with your dictation key, and say what to change ("make this more polite"). With nothing selected, it writes what you ask for.
+- **Tone per app:** More formal in Mail, casual in Slack and Messages, code-aware in editors and terminals.
 
 ## Install
 
-Download the latest `Hark-<version>.dmg` from [Releases](https://github.com/tejgor/hark/releases/latest), open it and drag Hark to Applications. It needs an Apple Silicon Mac with macOS 15 or later (macOS 26 for the Apple Intelligence cleanup option).
+Hark is free and open source. Download the latest `Hark-<version>.dmg` from [Releases](https://github.com/tejgor/hark/releases/latest), open it, and drag Hark to Applications. Requires an Apple Silicon Mac with macOS 15 or later (macOS 26 only for the optional Apple Intelligence cleanup model).
 
-On first launch Hark:
+On first launch, Hark:
 
-- asks for **Microphone** access, and for **Accessibility** access, which it needs to notice the dictation key and to paste;
-- downloads the Parakeet Ultra speech model (~615 MB) to `~/Library/Application Support/Hark/Models/`, from a pinned commit;
-- downloads the cleanup model (Qwen3 0.6B, ~335 MB) into `~/.cache/huggingface` in the background.
+- asks for **Microphone** and **Accessibility** access (Accessibility is needed to notice the dictation key and to paste);
+- downloads its speech model (~615 MB) and, in the background, a cleanup model (~335 MB).
 
-Then hold fn/🌐 and talk. If you use fn, set System Settings › Keyboard › "Press 🌐 key to" › **Do Nothing**. Hark checks for updates once a day ([Sparkle](https://sparkle-project.org)); a new version waits in the menu until you install it, or installs itself if you turn that on in General.
+Then hold fn/🌐 and talk. If you use fn, set System Settings › Keyboard › "Press 🌐 key to" › **Do Nothing**.
+
+Hark checks for updates once a day; a new version waits in the menu until you install it, or installs itself if you turn that on in General. Speech models are fetched from a pinned commit into `~/Library/Application Support/Hark/Models/`, and cleanup models into `~/.cache/huggingface`.
 
 ## Privacy
 
