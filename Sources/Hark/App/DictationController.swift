@@ -745,7 +745,7 @@ extension DictationController {
                            speechDownload: DownloadStatus? = nil,
                            cleanupDownload: DownloadStatus? = nil,
                            speechLoadError: String? = nil,
-                           activeSpeechModel: SpeechModelID? = .phonon2,
+                           activeSpeechModel: SpeechModelID? = .parakeetUltra,
                            cleanupModelName: String? = nil,
                            editingLastPaste: Bool = false) {
         self.phase = phase

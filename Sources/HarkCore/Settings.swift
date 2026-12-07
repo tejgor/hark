@@ -134,8 +134,9 @@ public struct HarkSettings: Codable, Equatable, Sendable {
     /// Any MLX-format chat model on Hugging Face. 0.6B 4-bit is ~350 MB resident;
     /// 1.7B is ~1 GB, no better at cleanup on the test set but much better at commands.
     public var mlxModelID: String = "mlx-community/Qwen3-0.6B-4bit"
-    /// Speech-to-text model. Phonon-2 unless the user picks another.
-    public var speechModel: SpeechModelID = .phonon2
+    /// Speech-to-text model. Parakeet Ultra unless the user picks another
+    /// (saved settings keep the model they have).
+    public var speechModel: SpeechModelID = .parakeetUltra
     public var defaultTone: Tone = .neutral
     public var appStyles: [AppStyle] = AppStyle.defaults
     public var dictionary: [DictionaryEntry] = []

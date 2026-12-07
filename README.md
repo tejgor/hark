@@ -3,7 +3,7 @@
 A native macOS dictation app that runs entirely on your Mac. Free and open source.
 Hold a key, talk, let go, and clean text appears wherever your cursor is.
 
-- **Speech to text:** [Phonon-2](https://huggingface.co/FermionResearch/Phonon-2-CoreML), the Core ML build, on the **Apple Neural Engine**. Parakeet TDT v2/v3, Parakeet Ultra and Parakeet 110M are selectable too, also on the Neural Engine (via [FluidAudio](https://github.com/FluidInference/FluidAudio)).
+- **Speech to text:** [Parakeet Ultra](https://huggingface.co/FluidInference/parakeet-ultra-coreml) on the **Apple Neural Engine** (via [FluidAudio](https://github.com/FluidInference/FluidAudio)). [Phonon-2](https://huggingface.co/FermionResearch/Phonon-2-CoreML), Parakeet TDT v2/v3 and Parakeet 110M are selectable too, also on the Neural Engine.
 - **Cleanup:** fast deterministic rules plus a small local LLM on the **GPU** (Qwen3 0.6B 4-bit via MLX by default, or Apple's on-device Foundation Model on macOS 26), called only when the rules can't handle a transcript.
 - Nothing leaves the Mac after the one-time model download.
 
@@ -14,7 +14,7 @@ Download the latest `Hark-<version>.dmg` from [Releases](https://github.com/tejg
 On first launch Hark:
 
 - asks for **Microphone** access, and for **Accessibility** access, which it needs to notice the dictation key and to paste;
-- downloads the Phonon-2 speech model (~330 MB) to `~/Library/Application Support/Hark/Models/`, from a pinned commit, checking each file against checksums built into the app;
+- downloads the Parakeet Ultra speech model (~615 MB) to `~/Library/Application Support/Hark/Models/`, from a pinned commit;
 - downloads the cleanup model (Qwen3 0.6B, ~335 MB) into `~/.cache/huggingface` in the background.
 
 Then hold fn/🌐 and talk. If you use fn, set System Settings › Keyboard › "Press 🌐 key to" › **Do Nothing**. Hark checks for updates once a day ([Sparkle](https://sparkle-project.org)); a new version waits in the menu until you install it, or installs itself if you turn that on in General.
@@ -38,10 +38,10 @@ In everyday use, key-up to text in the app is about 220 ms on that Mac (from Har
 
 Design choices that matter:
 
-- **Two models, two pieces of silicon.** Phonon-2 sits on the ANE and the cleanup LLM on the GPU, so they never contend.
+- **Two models, two pieces of silicon.** The speech model sits on the ANE and the cleanup LLM on the GPU, so they never contend.
 - **Phonon-2 Core ML, not the MLX build.** The Core ML package is ~3.5x faster than the MLX one on the same Mac, and it keeps the GPU free.
-- **Warm everything at launch.** Phonon-2's encoder functions are compiled and run once on silence; the LLM generates one token at launch so its weights and kernels are hot.
-- **Live preview for free.** Because Phonon-2 is so fast, Hark just re-transcribes the whole utterance every 0.6 s while you talk and shows it in the HUD.
+- **Warm everything at launch.** The speech model is compiled and run once at launch; the LLM generates one token at launch so its weights and kernels are hot.
+- **Live preview for free.** Because the speech models are so fast, Hark just re-transcribes the whole utterance every 0.6 s while you talk and shows it in the HUD.
 - **Clear self-corrections by rule.** "At nine, I mean ten" or "to accounting, no wait, to finance" are resolved deterministically before any model runs; a rule fires only when the words after the correction line up with words before it, so "I actually think" is left alone.
 - **LLM only when it helps.** A router sends a transcript to the model only for self-corrections, leftover fillers, spoken lists, spoken punctuation, numbers in words, long run-ons, or email. Everything else is finished by the rules.
 - **Prompt prefix caching.** The system prompt and its worked examples are run through the model once per tone/app and its KV cache reused, so each cleanup only processes the dictation itself. A guard rejects LLM output that looks like it answered or rewrote you instead of cleaning up, or that dropped words which were neither filler nor the mistaken half of a self-correction, and falls back to the rule-cleaned text. A 4 s timeout does the same.
@@ -55,11 +55,11 @@ Speech to text, all on the Neural Engine. Median warm transcription over 1.5 s, 
 
 | Model | Languages | Download | Time |
 |---|---|---|---|
-| Phonon-2 (default) | English | 330 MB | 23 ms |
+| Phonon-2 | English | 330 MB | 23 ms |
 | Parakeet TDT-CTC 110M | English | 320 MB | 23 ms |
 | Parakeet TDT 0.6B v2 | English | 450 MB | 47 ms |
 | Parakeet TDT 0.6B v3 | 25 languages | 470 MB | 51 ms |
-| Parakeet Ultra | 25 languages | 615 MB | 54 ms |
+| Parakeet Ultra (default) | 25 languages | 615 MB | 54 ms |
 
 Cleanup LLM, one warm cleanup pass on an M5 Pro (most dictations skip the LLM):
 
@@ -84,7 +84,7 @@ The two loaded rows were measured (`footprint`, M5 Pro); the idle row is an esti
 
 | State | Footprint |
 |---|---|
-| Idle, LLM unloaded (after 5 min, configurable) | ~0.3 GB (Phonon-2 only) |
+| Idle, LLM unloaded (after 5 min, configurable) | ~0.3 GB (speech model only) |
 | LLM loaded (Qwen3 0.6B 4-bit) | ~0.5 GB |
 | Same with Qwen3 1.7B | ~1.3 GB |
 

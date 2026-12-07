@@ -136,14 +136,14 @@ enum SampleData {
 
     // MARK: Models
 
-    /// Phonon-2, Parakeet v3, Qwen3 0.6B and a custom model installed; Qwen3
+    /// Parakeet Ultra, Phonon-2, Qwen3 0.6B and a custom model installed; Qwen3
     /// 1.7B partly downloaded; the rest not downloaded. Some measured speeds.
     static func library() -> ModelLibrary {
         let mb: Int64 = 1_000_000
         let speech: [ModelLibrary.SpeechEntry] = SpeechModelID.allCases.map { id in
             switch id {
             case .phonon2: return .init(id: id, bytes: 338 * mb, installed: true)
-            case .parakeetV3: return .init(id: id, bytes: 482 * mb, installed: true)
+            case .parakeetUltra: return .init(id: id, bytes: 632 * mb, installed: true)
             default: return .init(id: id, bytes: 0, installed: false)
             }
         }
@@ -157,7 +157,7 @@ enum SampleData {
         cleanup.append(.init(id: "mlx-community/Llama-3.2-1B-Instruct-4bit", spec: nil, bytes: 712 * mb, complete: true))
         var speed = ModelSpeedLog()
         for s in [0.031, 0.029, 0.034, 0.027, 0.030] { speed.record(s, for: SpeechModelID.phonon2.speedKey) }
-        for s in [0.071, 0.064, 0.069] { speed.record(s, for: SpeechModelID.parakeetV3.speedKey) }
+        for s in [0.051, 0.057, 0.054] { speed.record(s, for: SpeechModelID.parakeetUltra.speedKey) }
         for s in [0.066, 0.058, 0.074, 0.061] { speed.record(s, for: "mlx-community/Qwen3-0.6B-4bit") }
         return ModelLibrary(preview: cleanup, speech: speech, speed: speed)
     }

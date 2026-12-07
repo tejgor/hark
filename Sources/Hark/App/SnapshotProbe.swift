@@ -136,8 +136,8 @@ enum SnapshotProbe {
         list.append(Scene(name: "window-home-empty", chrome: .window, size: HarkWindow.defaultSize) {
             let deps = HarkDependencies.preview(history: [], library: SampleData.emptyLibrary(),
                                                 accessibility: false, microphone: false, route: .home)
-            deps.controller.applyPreviewState(phase: .loading("Downloading Phonon-2…"),
-                                              speechDownload: .init(label: "Downloading Phonon-2", fraction: 0.42),
+            deps.controller.applyPreviewState(phase: .loading("Downloading Parakeet Ultra…"),
+                                              speechDownload: .init(label: "Downloading Parakeet Ultra", fraction: 0.42),
                                               activeSpeechModel: nil, cleanupModelName: "Qwen3 0.6B")
             return AnyView(MainWindowView().harkEnvironment(deps))
         })
@@ -192,14 +192,14 @@ enum SnapshotProbe {
                                               lastResult: deps.history.entries.first, cleanupModelName: "Qwen3 0.6B")
         })
         list.append(menuScene("menu-setup", history: [], accessibility: false, microphone: false) { deps in
-            deps.controller.applyPreviewState(phase: .loading("Downloading Phonon-2…"),
-                                              speechDownload: .init(label: "Downloading Phonon-2", fraction: 0.42),
+            deps.controller.applyPreviewState(phase: .loading("Downloading Parakeet Ultra…"),
+                                              speechDownload: .init(label: "Downloading Parakeet Ultra", fraction: 0.42),
                                               cleanupDownload: .init(label: "Downloading Qwen3 0.6B", fraction: 0.18),
                                               activeSpeechModel: nil, cleanupModelName: "Qwen3 0.6B")
         })
         list.append(menuScene("menu-update", updater: .preview(availableVersion: "0.2.0")) { _ in })
         list.append(menuScene("menu-error") { deps in
-            deps.controller.applyPreviewState(phase: .error("Phonon-2 failed to load: the model files are damaged."),
+            deps.controller.applyPreviewState(phase: .error("Parakeet Ultra failed to load: the model files are damaged."),
                                               lastResult: deps.history.entries.first, cleanupModelName: "Qwen3 0.6B")
         })
 

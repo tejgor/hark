@@ -44,10 +44,10 @@ final class ModelCatalogTests: XCTestCase {
         XCTAssertNotNil(ModelCatalog.cleanupSpec(for: HarkSettings().mlxModelID), "the default model should be in the catalog")
     }
 
-    func testOldSettingsDefaultToPhonon() throws {
+    func testOldSettingsDefaultToParakeetUltra() throws {
         let old = #"{"mlxModelID":"mlx-community/Qwen3-1.7B-4bit"}"#.data(using: .utf8)!
         let s = try JSONDecoder().decode(HarkSettings.self, from: old)
-        XCTAssertEqual(s.speechModel, .phonon2)
+        XCTAssertEqual(s.speechModel, .parakeetUltra)
         XCTAssertEqual(s.mlxModelID, "mlx-community/Qwen3-1.7B-4bit")
         var changed = s
         changed.speechModel = .parakeetV2

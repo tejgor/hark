@@ -120,9 +120,9 @@ extension ModelCatalog {
 
 /// A speech-to-text model. All of them run their encoder on the Neural Engine.
 public enum SpeechModelID: String, Codable, CaseIterable, Identifiable, Sendable {
-    /// FermionResearch/Phonon-2-CoreML through PhononCoreML (the default).
+    /// FermionResearch/Phonon-2-CoreML through PhononCoreML.
     case phonon2
-    /// The rest load through FluidAudio.
+    /// The rest load through FluidAudio; Parakeet Ultra is the default.
     case parakeetV2, parakeetV3, parakeetUltra, parakeet110m
 
     public var id: String { rawValue }
@@ -148,13 +148,13 @@ public struct SpeechModelSpec: Identifiable, Hashable, Sendable {
 extension ModelCatalog {
     public static let speech: [SpeechModelSpec] = [
         SpeechModelSpec(id: .phonon2, name: "Phonon-2", languages: "English", downloadMB: 330, typicalMs: 23,
-                        note: "Default. Parakeet v3 retrained for English, with short-clip encoder windows. Writes numbers as words (cleanup converts them)."),
+                        note: "Parakeet v3 retrained for English, among the fastest. Writes numbers as words (cleanup converts them)."),
         SpeechModelSpec(id: .parakeetV2, name: "Parakeet TDT 0.6B v2", languages: "English", downloadMB: 450, typicalMs: 47,
                         note: "NVIDIA's English model. Writes digits and times itself."),
         SpeechModelSpec(id: .parakeetV3, name: "Parakeet TDT 0.6B v3", languages: "25 European languages", downloadMB: 470, typicalMs: 51,
                         note: "Multilingual, detects the language. Good punctuation and names."),
         SpeechModelSpec(id: .parakeetUltra, name: "Parakeet Ultra", languages: "25 European languages", downloadMB: 615, typicalMs: 54,
-                        note: "Further-trained v3. The most accurate in testing, including names and jargon."),
+                        note: "Default. Further-trained v3. The most accurate in testing, including names and jargon."),
         SpeechModelSpec(id: .parakeet110m, name: "Parakeet TDT-CTC 110M", languages: "English", downloadMB: 320, typicalMs: 23,
                         note: "Smallest; as fast as Phonon-2 but weakest on names and jargon."),
     ]
