@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Hardened runtime blocks the microphone without this. Nothing else is
+         needed: MLX (Metal), Core ML on the Neural Engine and the tokenizers all
+         run under the hardened runtime with no exceptions (tested, see
+         docs/distribution.md). Hark is not sandboxed: the global hotkey
+         (CGEventTap) and pasting (CGEvent) need Accessibility, which the
+         sandbox does not allow. -->
+    <key>com.apple.security.device.audio-input</key><true/>
+</dict>
+</plist>

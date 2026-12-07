@@ -1,0 +1,45 @@
+name: Bug report
+description: Something in Hark doesn't work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. Which app you were dictating into helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Hold fn in Notes
+        2. Say "…"
+        3. …
+  - type: input
+    id: build
+    attributes:
+      label: Hark build
+      description: The line at the bottom of Hark › General (version, build number, commit and date).
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac
+      placeholder: macOS 26.1, MacBook Air M2 16 GB
+    validations:
+      required: true
+  - type: input
+    id: models
+    attributes:
+      label: Speech and cleanup models
+      description: From Hark › Models.
+      placeholder: Phonon-2, Qwen3 0.6B
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Optional. The last lines of `~/Library/Logs/Hark/Hark.log` (launches, permissions, updates), and for a problem with a dictation, the output of `log show --last 10m --predicate 'subsystem == "ai.hark.Hark"'` run in Terminal right after it. Logs never contain your text.
+      render: text
