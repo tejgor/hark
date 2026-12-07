@@ -174,7 +174,10 @@ FILES="${FILES} ${APPCAST_DIR}/appcast.xml"
 if [[ -f "$NOTES" ]]; then NOTES_ARG="--notes-file ${NOTES}"; else NOTES_ARG="--notes ''"; fi
 BRANCH="$(git rev-parse --abbrev-ref HEAD)"
 TAG_NOTE=""
-git rev-parse -q --verify "refs/tags/v${VERSION}" >/dev/null || TAG_NOTE="  (v${VERSION} isn't tagged in this checkout yet: tag the release commit first)"
+# (release.sh tags after this script runs, so it only applies when run by hand.)
+if [[ -z "${PUBLISH_STEPS_FILE:-}" ]] && ! git rev-parse -q --verify "refs/tags/v${VERSION}" >/dev/null; then
+  TAG_NOTE="  (v${VERSION} isn't tagged in this checkout yet: tag the release commit first)"
+fi
 publish_steps() {
   cat <<EOF
 ==> Publish Hark ${VERSION} on ${RELEASES_REPO} (in this order):
